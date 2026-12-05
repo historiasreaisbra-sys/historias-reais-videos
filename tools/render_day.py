@@ -41,7 +41,7 @@ for y in range(Ht):
 DIM = Image.new("RGBA", (Wd, Ht), (0, 0, 0, 70))
 
 def ia_tag(im):
-    d = ImageDraw.Draw(im); f = R.F(R.MONT, 26, 700); s = "RECONSTITUIÇÃO COM IA"
+    d = ImageDraw.Draw(im); f = R.F(R.MONT, 26, 700); s = getattr(cfg, "IA_TAG", "RECONSTITUIÇÃO COM IA")
     w = d.textlength(s, font=f); x0, y0 = (Wd - w) / 2 - 18, 196
     d.rounded_rectangle((x0, y0, x0 + w + 36, y0 + 44), radius=22, fill=(0, 0, 0, 150), outline=(255, 255, 255, 90), width=2)
     d.text((x0 + 18, y0 + 8), s, font=f, fill=(235, 235, 235))
@@ -54,11 +54,11 @@ def dia_tag(im, t):
     d.text((x0 + 22, y0 + 4), s, font=f, fill=(11, 11, 12))
 
 def comenta_band(im, t):
-    t0 = NARR_END - 3.0
+    t0 = NARR_END - getattr(cfg, "BAND_SECS", 3.0)
     if t < t0: return
     k = R.ease((t - t0) / 0.3)
     f = R.F(R.ANTON, 92); d0 = ImageDraw.Draw(im)
-    a, b = "COMENTA ", cfg.PALAVRA + " ▼"
+    a, b = ("COMENTA ", cfg.PALAVRA + " ▼") if cfg.PALAVRA else ("COMENTA ", "▼")
     try: wa, wb = d0.textlength(a, font=f), d0.textlength(b, font=f)
     except Exception: wa, wb = 400, 400
     tw = wa + wb; h = 140; band = Image.new("RGBA", (int(tw + 80), h), (0, 0, 0, 0)); bd = ImageDraw.Draw(band)

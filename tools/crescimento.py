@@ -93,3 +93,22 @@ def cover(img,title,out,dia=None):
     d.text((540+20,cy),lab,font=fl,fill=(255,255,255),anchor='mm')
     if dia: d.text((540,cy+70),f'DIA {dia}/30',font=mont(40,800),fill=Y,anchor='mm')
     c.save(out,quality=92)
+
+
+def endcard_segue(video,out):
+    """Cartão final do modelo novo (03/12/2026): só SEGUE @historiasreais.bra · 1 caso real por dia, 18h."""
+    subprocess.run(['ffmpeg','-y','-v','error','-sseof','-3.2','-i',video,'-frames:v','1','/tmp/_last.png'],check=True)
+    bg=Image.open('/tmp/_last.png').convert('RGB').resize((1080,1920))
+    bg=ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(28))).enhance(0.25)
+    d=ImageDraw.Draw(bg); cx=540; RED=(214,32,39)
+    # fechadura + HISTÓRIAS REAIS
+    lab='HISTÓRIAS REAIS'; fl=anton(72); tw=d.textlength(lab,font=fl); cy=660; kx=cx-tw/2-44
+    d.ellipse([kx-20,cy-36,kx+20,cy+4],fill=RED); d.polygon([(kx-14,cy-8),(kx+14,cy-8),(kx+19,cy+36),(kx-19,cy+36)],fill=RED)
+    d.text((cx+22,cy),lab,font=fl,fill=W_,anchor='mm')
+    f=anton(64); txt='SEGUE'; w=d.textlength(txt,font=f)
+    d.rectangle([cx-w/2-30,800,cx+w/2+30,800+f.size+30],fill=W_); d.text((cx,815+f.size/2),txt,font=f,fill=(0,0,0),anchor='mm')
+    fh=anton(110)
+    while d.textlength('@historiasreais.bra',font=fh)>980: fh=anton(fh.size-6)
+    d.text((cx,1010),'@historiasreais.bra',font=fh,fill=Y,anchor='mm',stroke_width=5,stroke_fill=(0,0,0))
+    d.text((cx,1140),'1 caso real por dia, 18h',font=mont(52,700),fill=W_,anchor='mm')
+    bg.save(out)
