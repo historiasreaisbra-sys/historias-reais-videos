@@ -1,10 +1,10 @@
 DIA = 17
 PALAVRA = ""
 BAND_SECS = 2.0
-IA_TAG = "ILUSTRAÇÃO FEITA COM IA"
+IA_TAG = None  # desenhos em código (estilo A dos Dias 1-3), não são imagens de IA
 WORDS = "words17"
 DIR = "/home/claude/v1/d17"
-# Modelo novo (03/12/2026): golpe, ilustração (estilo A via Flow), voz Riko (AI Studio, ElevenLabs indisponível)
+# Modelo novo: golpe no estilo A desenhado em código (art/art17.py), sem Flow. Voz Riko (AI Studio).
 SC = [
  (0.0, 6.1, "hook", 1.0, 1.16, 0, 0.1),
  (6.1, 9.4, "press", 1.0, 1.14, 0, 0),
@@ -25,7 +25,7 @@ def overlays(im, t, R):
     H, S = R.headline, R.stamp
     if t < 6.1:
         H(im, "A TORRE EIFFEL", t, 2.0, y=340, color=R.YEL, size=110)
-        S(im, "VENDIDA", t, 3.0, 820, color=R.RED, angle=-7, size=160)
+        S(im, "NUNCA FOI DELE", t, 4.3, 820, color=R.RED, angle=-7, size=120)
     elif t < 9.4:
         H(im, "SELO DO GOVERNO", t, 6.4, y=250, color=R.WHITE, size=110)
     elif t < 12.6:

@@ -41,6 +41,7 @@ for y in range(Ht):
 DIM = Image.new("RGBA", (Wd, Ht), (0, 0, 0, 70))
 
 def ia_tag(im):
+    if getattr(cfg, "IA_TAG", "") is None: return
     d = ImageDraw.Draw(im); f = R.F(R.MONT, 26, 700); s = getattr(cfg, "IA_TAG", "RECONSTITUIÇÃO COM IA")
     w = d.textlength(s, font=f); x0, y0 = (Wd - w) / 2 - 18, 196
     d.rounded_rectangle((x0, y0, x0 + w + 36, y0 + 44), radius=22, fill=(0, 0, 0, 150), outline=(255, 255, 255, 90), width=2)
