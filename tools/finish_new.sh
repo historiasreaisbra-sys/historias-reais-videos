@@ -8,7 +8,7 @@ cd $D
 TOT=$(cd $K/scripts && python3 render_day.py cfg$N total)
 ffmpeg -y -v error -i $NARR -af "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000" /tmp/n$N.wav
 ffmpeg -y -v error -i /tmp/n$N.wav -i $BED -filter_complex "[1:a]aresample=48000,volume=0.12[b];[0:a][b]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95,atrim=0:$TOT[a]" -map "[a]" -c:a pcm_s16le mix.wav
-printf "file 'build/c0.mp4'\nfile 'build/c1.mp4'\n" > list.txt
+ls build/c[0-9].mp4 | sort | sed "s/.*/file '&'/" > list.txt
 ffmpeg -y -v error -f concat -safe 0 -i list.txt -i mix.wav -map 0:v -map 1:a -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest base.mp4
 ffmpeg -y -v error -i base.mp4 -i $K/perfilD/marca_dagua.png -filter_complex "overlay=W-w-36:60" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -c:a copy marca.mp4
 python3 -c "
